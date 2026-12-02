@@ -1,58 +1,44 @@
-Overview
-This module adds a conversational AI assistant to the expense-splitting app. It answers questions about a group's expenses, balances, settlements, and members in Moroccan Darija, Arabic, French, or English — grounded strictly in real data from the database.
+# 🤖 AI Assistant Module — README
 
-Workflow
-1. Request entry — chat.js
+## Overview
+A conversational AI assistant (RAG) added to the expense-splitting app. It answers questions about a group's expenses, balances, settlements, and members, grounded strictly in real database data — in Moroccan Darija, Arabic, French, or English.
 
-Express route POST /api/chat/group/:groupId/stream, protected by session auth and a rate limiter (10 req/min per user).
+---
 
-Validates the question, opens an SSE stream, and instantiates RagEngine.
+## Workflow (Pipeline)
 
-2. Data loading — dataSource.js
+**1. Request Entry — `chat.js`**
+- Protected route with session auth + rate limiting (10 req/min per user).
+- Validates the question, opens an SSE stream, and instantiates `RagEngine`.
 
-Fetches the group, its members, the last 200 expenses, and the last 200 settlements from MongoDB (with access control).
+**2. Data Loading — `dataSource.js`**
+- Fetches the group, its members, the last 200 expenses, and the last 200 settlements (with access control).
+- Converts entities into structured text documents (`user:`, `group:`, `balances:summary`, `expenses:summary`, `expense:<id>`, `settlement:<id>`).
+- Computes balances per member from expenses and settlements.
 
-Converts each entity into a structured text document (user:, group:, balances:summary, expenses:summary, expense:<id>, settlement:<id>).
+**3. Caching — `cacheManager.js`**
+- SHA-256 hashes document text to detect changes.
+- Stores chunks and embedding vectors per group in local JSON files, reused when hashes are unchanged.
 
-Computes balances per member from expenses and settlements.
+**4. Chunking — `chunker.js`**
+- Splits each document into ~200-char chunks with 50-char overlap, preferring newline or sentence boundaries.
 
-3. Caching — cacheManager.js
+**5. Embeddings — `embeddingsClient.js`**
+- Calls the Jina embeddings API in batches of 20.
+- If no API key is configured, falls back to lexical-only retrieval.
 
-SHA-256 hashes document text to detect changes.
+**6. Indexing — `ragEngine.js`**
+- `ensure()` builds the chunk + vector index, reusing cached data where possible.
 
-Stores chunks and embedding vectors per group in local JSON files, reused when hashes are unchanged.
+**7. Retrieval — `retriever.js`**
+- Scores chunks against the query embedding using cosine similarity.
+- Filters out scores below 0.4 and returns the top 15.
 
-4. Chunking — chunker.js
+**8. Prompt Construction — `promptBuilder.js`**
+- Builds a strict prompt: answer only from context, never invent data, plain text only, match the user's language.
 
-Splits each document into ~200-char chunks with 50-char overlap, preferring newline or sentence boundaries.
+**9. Generation — `llmClient.js`**
+- Streams tokens from Groq's API with automatic fallback across 4 models.
 
-5. Embeddings — embeddingsClient.js
-
-Calls the Jina embeddings API in batches of 20 to vectorize chunks.
-
-If no API key is configured, the engine falls back to lexical-only retrieval.
-
-6. Indexing — ragEngine.js
-
-ensure() builds the chunk + vector index, reusing cached data where possible.
-
-7. Retrieval — retriever.js
-
-Scores chunks against the query embedding using cosine similarity.
-
-Filters out scores below 0.4 and returns the top 15.
-
-8. Prompt construction — promptBuilder.js
-
-Builds a strict system prompt: answer only from context, never invent data, plain text only, match user's language.
-
-9. Generation — llmClient.js
-
-Streams tokens from Groq's API with automatic fallback across 4 models.
-
-Tokens are forwarded to the client live via SSE.
-
-10. Response — chat.js
-
-Sends token events during streaming, then sources, then done.
-
+**10. Response — `chat.js`**
+- Sends `token` events during streaming, then `sources`, then `done`.
