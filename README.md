@@ -1,5 +1,4 @@
-# 🤖 AI Assistant Module — README
-
+# 
 ## Overview
 A conversational AI assistant (RAG) added to the expense-splitting app. It answers questions about a group's expenses, balances, settlements, and members, grounded strictly in real database data — in Moroccan Darija, Arabic, French, or English.
 
