@@ -1,0 +1,50 @@
+.app {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Sections size themselves against this container, not the viewport. */
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 44px 48px 72px;
+  container-type: inline-size;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+@media (max-width: 860px) {
+  .main {
+    padding: 20px 16px 120px;
+  }
+  .content {
+    gap: 32px;
+  }
+}
+
+/* Balance hero beside the month's spending; activity beside groups. */
+.overview,
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.split {
+  align-items: start;
+}
+
+@container (max-width: 900px) {
+  .overview,
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

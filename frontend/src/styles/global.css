@@ -1,0 +1,346 @@
+/* ------------------------------------------------------------------
+   Design tokens
+   A quiet, mostly neutral palette. The only hues are two muted tones
+   for money direction, and the words on screen always say the
+   direction too, so color is never the only signal.
+   Light is the default, dark follows the OS unless the user picks a
+   theme in the top bar (which sets data-theme on <html>).
+------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  --bg: #f4f1ea;
+  --surface: #fffdf8;
+  --surface-2: #f7f3ea;
+  --surface-3: #ede7d9;
+  --border: rgba(87, 70, 40, 0.1);
+  --border-strong: rgba(87, 70, 40, 0.18);
+
+  --text: #211d16;
+  --text-2: #665e4f;
+  --text-3: #716858; /* 4.9:1 on --bg, AA for small text */
+
+  --primary: #211d16;
+  --primary-hover: #3a352b;
+  --on-primary: #fffdf8;
+
+  /* Money direction: someone owes you / you owe someone. */
+  --owed: #3a7254;
+  --owe: #a2563b;
+
+  --shadow-card: 0 1px 2px rgba(87, 70, 40, 0.05), 0 10px 28px rgba(87, 70, 40, 0.07);
+  --shadow-pop: 0 1px 2px rgba(87, 70, 40, 0.05), 0 12px 32px rgba(87, 70, 40, 0.1);
+  --shadow-modal: 0 24px 80px rgba(60, 48, 28, 0.22);
+  --scrim: rgba(38, 32, 22, 0.36);
+
+  /* Warm gradients — theme-aware; never hardcode light hex in components. */
+  --panel-gradient: linear-gradient(180deg, #efe9db, var(--surface-2));
+  --stone-gradient: linear-gradient(135deg, var(--surface-3), #ddd2ba);
+  --stone-text: #5d5340;
+  --bubble-mine: linear-gradient(135deg, #f0e9da, #e7ddc8);
+  --hover-wash: rgba(87, 70, 40, 0.05);
+
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+
+  /* One field height and one focus ring, shared by every input/select
+     in the app (auth, profile, settings, modals, search, composer). */
+  --field-height: 44px;
+  /* Must reach 3:1 against the field (WCAG 1.4.11); --text-2 is ~5.7:1. */
+  --focus-ring: 0 0 0 2px var(--text-2);
+  --accent-soft: rgba(58, 114, 84, 0.12);
+  --danger-soft: rgba(162, 86, 59, 0.12);
+  --ease: cubic-bezier(0.2, 0.9, 0.3, 1);
+
+  --font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Inverted "hero" surface: the one dark slab per page that carries the
+     headline number. Its money colors are lifted so they read on ink. */
+  --hero-bg: #1f1b15;
+  --hero-bg-2: #2e271d;
+  --hero-text: #f7f2e7;
+  --hero-text-2: rgba(247, 242, 231, 0.64);
+  --hero-border: rgba(255, 255, 255, 0.09);
+  --hero-owed: #9fd0ae;
+  --hero-owe: #eba98e;
+
+  /* Zellige: an eight-point star lattice, the brand's one ornament.
+     Use it behind content at low strength, always faded by a mask. */
+  --zellige: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M47.0 32.0L32.0 47.0L17.0 32.0L32.0 17.0ZM42.6 42.6L21.4 42.6L21.4 21.4L42.6 21.4ZM15.0 0.0L0.0 15.0L-15.0 0.0L-0.0 -15.0ZM10.6 10.6L-10.6 10.6L-10.6 -10.6L10.6 -10.6ZM79.0 0.0L64.0 15.0L49.0 0.0L64.0 -15.0ZM74.6 10.6L53.4 10.6L53.4 -10.6L74.6 -10.6ZM15.0 64.0L0.0 79.0L-15.0 64.0L-0.0 49.0ZM10.6 74.6L-10.6 74.6L-10.6 53.4L10.6 53.4ZM79.0 64.0L64.0 79.0L49.0 64.0L64.0 49.0ZM74.6 74.6L53.4 74.6L53.4 53.4L74.6 53.4Z' fill='none' stroke='%23574628' stroke-opacity='.10'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23574628' fill-opacity='.10'/%3E%3C/svg%3E");
+  --zellige-on-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M47.0 32.0L32.0 47.0L17.0 32.0L32.0 17.0ZM42.6 42.6L21.4 42.6L21.4 21.4L42.6 21.4ZM15.0 0.0L0.0 15.0L-15.0 0.0L-0.0 -15.0ZM10.6 10.6L-10.6 10.6L-10.6 -10.6L10.6 -10.6ZM79.0 0.0L64.0 15.0L49.0 0.0L64.0 -15.0ZM74.6 10.6L53.4 10.6L53.4 -10.6L74.6 -10.6ZM15.0 64.0L0.0 79.0L-15.0 64.0L-0.0 49.0ZM10.6 74.6L-10.6 74.6L-10.6 53.4L10.6 53.4ZM79.0 64.0L64.0 79.0L49.0 64.0L64.0 49.0ZM74.6 74.6L53.4 74.6L53.4 53.4L74.6 53.4Z' fill='none' stroke='%23ffffff' stroke-opacity='.07'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23ffffff' fill-opacity='.07'/%3E%3C/svg%3E");
+
+  /* Category tints: identity only (icons, small chips), never for money
+     direction, which keeps --owed / --owe. Applied through .tint. */
+  --tint-food: #b4603d;
+  --tint-transport: #46698c;
+  --tint-lodging: #7d5478;
+  --tint-groceries: #677a35;
+  --tint-activities: #a2761a;
+  --tint-utilities: #3f7a78;
+  --tint-other: #766b5a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px rgba(0, 0, 0, 0.35);
+    --panel-gradient: linear-gradient(180deg, #201f1c, var(--surface-2));
+    --stone-gradient: linear-gradient(135deg, var(--surface-3), #3a382f);
+    --stone-text: #c9c6bb;
+    --bubble-mine: linear-gradient(135deg, #2e2c28, #26241f);
+    --hover-wash: rgba(255, 255, 255, 0.05);
+    --bg: #121211;
+    --surface: #1a1a19;
+    --surface-2: #222220;
+    --surface-3: #2b2b29;
+    --border: rgba(255, 255, 255, 0.07);
+    --border-strong: rgba(255, 255, 255, 0.12);
+    --text: #ecebe7;
+    --text-2: #a8a79f;
+    --text-3: #96958e;
+    --primary: #ecebe7;
+    --primary-hover: #ffffff;
+    --on-primary: #121211;
+    --owed: #8fbf9f;
+    --owe: #dc9a80;
+    --accent-soft: rgba(143, 191, 159, 0.16);
+    --danger-soft: rgba(220, 154, 128, 0.16);
+    --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.5);
+    --shadow-modal: 0 24px 80px rgba(0, 0, 0, 0.6);
+    --scrim: rgba(0, 0, 0, 0.55);
+    --hero-bg: #1c2620;
+    --hero-bg-2: #24322a;
+    --hero-border: rgba(255, 255, 255, 0.08);
+    --zellige: var(--zellige-on-dark);
+    --tint-food: #e09a7c;
+    --tint-transport: #8fb0d4;
+    --tint-lodging: #c99cc2;
+    --tint-groceries: #b3c47f;
+    --tint-activities: #dcb460;
+    --tint-utilities: #84c3bf;
+    --tint-other: #a8a79f;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px rgba(0, 0, 0, 0.35);
+  --panel-gradient: linear-gradient(180deg, #201f1c, var(--surface-2));
+  --stone-gradient: linear-gradient(135deg, var(--surface-3), #3a382f);
+  --stone-text: #c9c6bb;
+  --bubble-mine: linear-gradient(135deg, #2e2c28, #26241f);
+  --hover-wash: rgba(255, 255, 255, 0.05);
+  --bg: #121211;
+  --surface: #1a1a19;
+  --surface-2: #222220;
+  --surface-3: #2b2b29;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --text: #ecebe7;
+  --text-2: #a8a79f;
+  --text-3: #96958e;
+  --primary: #ecebe7;
+  --primary-hover: #ffffff;
+  --on-primary: #121211;
+  --owed: #8fbf9f;
+  --owe: #dc9a80;
+  --accent-soft: rgba(143, 191, 159, 0.16);
+  --danger-soft: rgba(220, 154, 128, 0.16);
+  --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-modal: 0 24px 80px rgba(0, 0, 0, 0.6);
+  --scrim: rgba(0, 0, 0, 0.55);
+  --hero-bg: #1c2620;
+  --hero-bg-2: #24322a;
+  --hero-border: rgba(255, 255, 255, 0.08);
+  --zellige: var(--zellige-on-dark);
+  --tint-food: #e09a7c;
+  --tint-transport: #8fb0d4;
+  --tint-lodging: #c99cc2;
+  --tint-groceries: #b3c47f;
+  --tint-activities: #dcb460;
+  --tint-utilities: #84c3bf;
+  --tint-other: #a8a79f;
+}
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-3);
+}
+
+button {
+  cursor: pointer;
+}
+
+/* No 300ms double-tap-zoom delay on taps; no grey flash on iOS. */
+a,
+button,
+input,
+select,
+textarea,
+label,
+[role='button'] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Skip link: first thing keyboard users reach on every page. */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--text);
+  color: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+/* Every text field in the app shares this treatment: 44px tall, a warm
+   fill that lifts to the surface on focus, and the same ring. */
+input:not([type='checkbox']):not([type='radio']),
+select,
+textarea {
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+input:not([type='checkbox']):not([type='radio']):focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: var(--text-3);
+  box-shadow: var(--focus-ring);
+}
+
+/* Shared full-page loading / error state (Dashboard, Groups, Chat, …). */
+.page-state {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px;
+  color: var(--text-2);
+  font-size: 14px;
+  text-align: center;
+  animation: state-in 0.3s var(--ease);
+}
+
+@keyframes state-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Category / group-kind tint. data-tint sets --tint on any element;
+   .tint turns it into a soft icon chip. */
+.tint,
+[data-tint] { --tint: var(--tint-other); }
+[data-tint='food'] { --tint: var(--tint-food); }
+[data-tint='transport'] { --tint: var(--tint-transport); }
+[data-tint='lodging'] { --tint: var(--tint-lodging); }
+[data-tint='groceries'] { --tint: var(--tint-groceries); }
+[data-tint='activities'] { --tint: var(--tint-activities); }
+[data-tint='utilities'] { --tint: var(--tint-utilities); }
+.tint {
+  background: color-mix(in srgb, var(--tint) 14%, var(--surface));
+  color: var(--tint);
+}
+
+/* Zellige ornament layer: drop inside a position:relative box. */
+.zellige-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--zellige);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(120% 90% at 100% 0%, #000 0%, transparent 70%);
+  mask-image: radial-gradient(120% 90% at 100% 0%, #000 0%, transparent 70%);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
